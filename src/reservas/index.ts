@@ -1,0 +1,10 @@
+export { crearReservar, type DependenciasReserva } from './application/use-cases/ReservarUseCase.js';
+export { crearReservasEnMemoria } from './adapters/out/memory/InMemoryReservationRepository.js';
+export { crearReservasEnArchivo } from './adapters/out/file/FileReservationRepository.js';
+export { crearHttpReservas } from './adapters/in/http/reservationRoutes.js';
+export { adaptarEspacios } from './adapters/out/espacios/EspaciosConsultaAdapter.js';
+export { ErrorReserva, type Reserva, type CodigoErrorReserva } from './domain/reserva.js';
+export type { SolicitudReserva, Reservar } from './application/ports/in/ReservarPort.js';
+export type { Reservas } from './application/ports/out/ReservationRepositoryPort.js';
+export type { ConsultaSalas } from './application/ports/out/ConsultaSalasPort.js';
+export type { ConsultaUsuarios } from './application/ports/out/ConsultaUsuariosPort.js';

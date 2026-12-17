@@ -1,0 +1,29 @@
+digraph CodigoTS {
+  graph [bgcolor="#f6f8fc", fontname="Arial", fontsize=18, fontcolor="#17324d", labelloc=t, pad="0.35", nodesep=0.6, ranksep=0.85, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#e1effa", color="#35678c", fontname="Arial", fontsize=12, fontcolor="#142d45", margin="0.22,0.14", penwidth=1.4];
+  edge [fontname="Arial", fontsize=10, color="#49647a", fontcolor="#29475f", arrowsize=0.8];
+  rankdir=LR;
+  label="C4 · Código de Reservas en TypeScript\nImports de ejecución y de tipos";
+  subgraph cluster_reservas {
+    label="src/reservas"; color="#6491ae"; style=rounded;
+    uso [label="crearReservar\napplication/use-cases/ReservarUseCase.ts", fillcolor="#147c83", fontcolor="white"];
+    dominio [label="crearReserva · seSolapan\nErrorReserva\ndomain/reserva.ts"];
+    entrada [label="Reservar · SolicitudReserva\napplication/ports/in\napplication/ports/in/ReservarPort.ts", fillcolor="#ffebce", color="#b46a18"];
+    salida [label="Reservas · ConsultaSalas\nConsultaUsuarios\nInterfaces · application/ports/out/*.ts", fillcolor="#ffebce", color="#b46a18"];
+    http [label="crearHttpReservas · Express\nadapters/in/http/reservationRoutes.ts"];
+    memoria [label="crearReservasEnMemoria\nadapters/out/memory/InMemoryReservationRepository.ts"];
+    archivo [label="crearReservasEnArchivo\nadapters/out/file/FileReservationRepository.ts"];
+    errores [label="ReservationApplicationError\napplication/errors", fillcolor="#ffebce", color="#b46a18"];
+    uso -> errores [label="importa error"];
+    errores -> dominio [label="extiende ErrorReserva"];
+    uso -> dominio [label="importa crearReserva"];
+    uso -> entrada [label="import type", style=dashed];
+    uso -> salida [label="import type", style=dashed];
+    http -> dominio [label="importa ErrorReserva"];
+    http -> entrada [label="import type", style=dashed];
+    memoria -> dominio [label="importa seSolapan"];
+    archivo -> dominio [label="importa seSolapan"];
+    memoria -> salida [label="import type", style=dashed];
+    archivo -> salida [label="import type", style=dashed];
+  }
+}
